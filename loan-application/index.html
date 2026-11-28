@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>" />
+    <title>HomeLender | Loan Application</title>
+  </head>
+  <body>
+    <main class="card">
+      <header class="card__header">
+        <h1>HomeLender Loan Application</h1>
+        <p id="progress-text" class="progress__text" aria-live="polite">Step 1 of 2</p>
+        <div class="progress" aria-hidden="true">
+          <div id="progress-bar" class="progress__bar"></div>
+        </div>
+      </header>
+
+      <!-- Storage warning (hidden until something goes wrong) -->
+      <p id="storage-warning" class="banner banner--warning" role="alert" hidden></p>
+
+      <form id="loan-form" novalidate>
+        <!-- STEP 1 -->
+        <section class="step" data-step="1">
+          <h2>Personal Information</h2>
+
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" />
+              <p class="error" id="fullName-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+              <p class="error" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(918) 555-0123" />
+              <p class="error" id="phone-error"></p>
+            </div>
+
+            <div class="field field--wide">
+              <label for="street">Street address</label>
+              <input id="street" name="street" type="text" autocomplete="street-address" />
+              <p class="error" id="street-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" />
+              <p class="error" id="city-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="state">State</label>
+              <input id="state" name="state" type="text" maxlength="2" autocomplete="address-level1" placeholder="OK" />
+              <p class="error" id="state-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="zip">ZIP code</label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" />
+              <p class="error" id="zip-error"></p>
+            </div>
+          </div>
+
+          <h2>Loan Information</h2>
+
+          <div class="grid">
+            <div class="field">
+              <label for="loanAmount">Loan amount ($)</label>
+              <input id="loanAmount" name="loanAmount" type="text" inputmode="numeric" placeholder="250000" />
+              <p class="error" id="loanAmount-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="loanPurpose">Loan purpose</label>
+              <select id="loanPurpose" name="loanPurpose">
+                <option value="">Select a purpose</option>
+                <option value="Home Purchase">Home Purchase</option>
+                <option value="Refinance">Refinance</option>
+                <option value="Home Renovation">Home Renovation</option>
+              </select>
+              <p class="error" id="loanPurpose-error"></p>
+            </div>
+
+            <fieldset class="field field--wide">
+              <legend>Preferred term</legend>
+              <div class="radio-group">
+                <label><input type="radio" name="loanTerm" value="15" /> 15 years</label>
+                <label><input type="radio" name="loanTerm" value="20" /> 20 years</label>
+                <label><input type="radio" name="loanTerm" value="30" /> 30 years</label>
+              </div>
+              <p class="error" id="loanTerm-error"></p>
+            </fieldset>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" data-action="next">Next</button>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" data-step="2" hidden>
+          <h2>Review &amp; Submit</h2>
+          <p class="hint">Please check your information before submitting.</p>
+          <dl id="review" class="review"></dl>
+
+          <div class="actions">
+            <button type="button" class="btn btn--secondary" data-action="prev">Previous</button>
+            <button type="submit" class="btn btn--primary">Submit</button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
